@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Best Time to Visit Mathura</title>
+      <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-gray-100 p-6">
+  <h1 class="text-3xl font-bold mb-6 text-center">Best Time to Visit Mathura</h1>
+
+  <div class="mb-6 text-center">
+    <p class="text-lg">October to March is ideal for visiting Mathura due to pleasant weather and festivals like Janmashtami and Holi.</p>
+  </div>
+
+  <table class="table-auto w-full bg-white rounded shadow">
+    <thead class="bg-purple-600 text-white">
+      <tr>
+        <th class="px-4 py-2">Month</th>
+        <th class="px-4 py-2">High (°C)</th>
+        <th class="px-4 py-2">Low (°C)</th>
+        <th class="px-4 py-2">Rain Days</th>
+        <th class="px-4 py-2">Recommended Stay</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% months.forEach(m => { %>
+        <tr class="text-center border-t">
+          <td class="px-4 py-2"><%= m.month %></td>
+          <td class="px-4 py-2"><%= m.high %></td>
+          <td class="px-4 py-2"><%= m.low %></td>
+          <td class="px-4 py-2"><%= m.rainDays %></td>
+          <td class="px-4 py-2"><%= m.recommendedStay %></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</body>
+</html>

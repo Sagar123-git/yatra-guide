@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Hotels in Mathura | Saransam Planner</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+  <!-- 🔮 Header -->
+  <header class="bg-purple-700 text-white p-6 text-center">
+    <h1 class="text-3xl font-bold">🛏️ 50 Hotels in Mathura</h1>
+    <p class="text-lg mt-2">Search Availability for Your Dates</p>
+  </header>
+
+  <!-- 🔍 Search Filters -->
+  <section class="max-w-6xl mx-auto bg-white p-6 rounded shadow mt-6 grid grid-cols-1 md:grid-cols-4 gap-4">
+    <div>
+      <label class="block font-semibold mb-1">Check-in</label>
+      <input type="date" class="w-full border rounded p-2" />
+    </div>
+    <div>
+      <label class="block font-semibold mb-1">Check-out</label>
+      <input type="date" class="w-full border rounded p-2" />
+    </div>
+    <div>
+      <label class="block font-semibold mb-1">Adults</label>
+      <select class="w-full border rounded p-2">
+        <option>1 Adult</option>
+        <option>2 Adults</option>
+        <option>3+</option>
+      </select>
+    </div>
+    <div class="flex items-end">
+      <button class="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600 w-full">Search Hotels</button>
+    </div>
+  </section>
+
+  <!-- 🧭 Sidebar Filters + Hotel Listings -->
+  <main class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-6 mt-6">
+
+    <!-- 📍 Sidebar Filters -->
+    <aside class="bg-white p-4 rounded shadow md:col-span-1">
+      <h2 class="text-xl font-bold mb-4">Popular Filters</h2>
+      <ul class="space-y-2">
+        <li><input type="checkbox" /> Near Krishna Janmabhoomi</li>
+        <li><input type="checkbox" /> Near Railway Station</li>
+        <li><input type="checkbox" /> Near Prem Mandir</li>
+        <li><input type="checkbox" /> Near ISKCON Temple</li>
+        <li><input type="checkbox" /> Near Vishram Ghat</li>
+      </ul>
+
+      <h2 class="text-xl font-bold mt-6 mb-4">Budget per Night</h2>
+      <ul class="space-y-2">
+        <li><input type="radio" name="budget" /> ₹0 - ₹999</li>
+        <li><input type="radio" name="budget" /> ₹1000 - ₹1999</li>
+        <li><input type="radio" name="budget" /> ₹2000 - ₹2999</li>
+        <li><input type="radio" name="budget" /> ₹3000 - ₹3999</li>
+        <li><input type="radio" name="budget" /> ₹4000 - ₹4999</li>
+        <li><input type="radio" name="budget" /> ₹5000+</li>
+      </ul>
+
+      <h2 class="text-xl font-bold mt-6 mb-4">Facilities</h2>
+      <ul class="space-y-2">
+        <li><input type="checkbox" /> AC</li>
+        <li><input type="checkbox" /> Parking</li>
+        <li><input type="checkbox" /> Free WiFi</li>
+        <li><input type="checkbox" /> Family Rooms</li>
+        <li><input type="checkbox" /> Swimming Pool</li>
+      </ul>
+
+      <h2 class="text-xl font-bold mt-6 mb-4">Star Rating</h2>
+      <ul class="space-y-2">
+        <li><input type="radio" name="stars" /> ⭐ 1 Star</li>
+        <li><input type="radio" name="stars" /> ⭐⭐ 2 Star</li>
+        <li><input type="radio" name="stars" /> ⭐⭐⭐ 3 Star</li>
+        <li><input type="radio" name="stars" /> ⭐⭐⭐⭐ 4 Star</li>
+        <li><input type="radio" name="stars" /> ⭐⭐⭐⭐⭐ 5 Star</li>
+      </ul>
+    </aside>
+
+    <!-- 🏨 Hotel Cards -->
+    <section class="md:col-span-3 space-y-6">
+      <% hotels.forEach(hotel => { %>
+        <div class="bg-white p-4 rounded shadow-lg hover:shadow-xl transition-all flex flex-col md:flex-row gap-4 border border-gray-200">
+          <div class="relative w-full md:w-48 h-32">
+            <img src="<%= hotel.image || '/images/placeholder.jpg' %>" alt="Hotel Image" class="w-full h-full object-cover rounded" />
+            <% if (hotel.comboEligible) { %>
+              <span class="absolute top-2 left-2 bg-blue-600 text-white text-xs px-2 py-1 rounded">🎁 Combo Deal</span>
+            <% } %>
+            <% if (hotel.rating) { %>
+              <span class="absolute bottom-2 right-2 bg-green-600 text-white text-xs px-2 py-1 rounded">⭐ <%= hotel.rating %></span>
+            <% } %>
+          </div>
+          <div class="flex-1">
+            <h3 class="text-xl font-bold text-purple-800"><%= hotel.name %></h3>
+            <p class="text-sm text-gray-600 mb-1"><%= hotel.location %> | ₹<%= hotel.price %>/night</p>
+            <% if (hotel.distance) { %>
+              <p class="text-xs text-gray-500 mb-1">📍 <%= hotel.distance %> km from <%= hotel.landmark %></p>
+            <% } %>
+            <p class="text-sm text-gray-700">
+              <%= hotel.guideAvailable ? '✅ Verified Guide Available' : '❌ No Guide Info' %>
+            </p>
+            <form action="/bookings/book" method="POST" class="mt-4 space-y-2">
+              <input type="hidden" name="hotelId" value="<%= hotel._id %>" />
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+                <input type="date" name="checkIn" required class="border rounded p-2 w-full" />
+                <input type="date" name="checkOut" required class="border rounded p-2 w-full" />
+                <select name="adults" class="border rounded p-2 w-full">
+                  <option value="1">1 Adult</option>
+                  <option value="2">2 Adults</option>
+                  <option value="3">3+ Adults</option>
+                </select>
+              </div>
+              <button type="submit" class="bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700 w-full">Book Now</button>
+            </form>
+          </div>
+        </div>
+      <% }) %>
+    </section>
+  </main>
+
+  <!-- 🧠 FAQs Section -->
+  <section class="max-w-6xl mx-auto bg-white p-6 rounded shadow mt-10">
+    <h2 class="text-2xl font-bold mb-4">FAQs on Mathura Hotels</h2>
+    <div class="space-y-4">
+      <div>
+        <h3 class="font-semibold">How much does a hotel in Mathura cost on average?</h3>
+        <p class="text-gray-700">On average, it costs ₹295 per night to book a hotel in Mathura. You will pay around ₹1000 if you choose a 4-star hotel.</p>
+      </div>
+      <div>
+        <h3 class="font-semibold">What are the best places to stay in Mathura?</h3>
+        <p class="text-gray-700">Near Krishna Janmabhoomi, ISKCON Temple, and Dwarkadhish Mandir are popular spiritual zones with trusted hotels.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 🧭 Explore Buttons -->
+  <section class="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-4 mt-10">
+    <a href="/packages" class="bg-purple-100 hover:bg-purple-200 text-purple-800 font-semibold p-4 rounded
+    <!-- Add IDs to inputs -->
+<input type="date" id="checkIn" />
+<input type="date" id="checkOut" />
+<select id="adults">...</select>
+<button onclick="filterHotels()">Search Hotels</button>
+
+<script>
+  function filterHotels() {
+    const checkIn = document.getElementById('checkIn').value;
+    const checkOut = document.getElementById('checkOut').value;
+    const adults = document.getElementById('adults').value;
+
+    if (!checkIn || !checkOut) {
+      alert("Please select check-in and check-out dates.");
+      return;
+    }
+
+    // You can now filter hotels based on these values
+    console.log("Search triggered:", { checkIn, checkOut, adults });
+
+    // Optional: redirect to filtered route
+    // window.location.href = `/hotels?checkIn=${checkIn}&checkOut=${checkOut}&adults=${adults}`;
+  }
+</script>

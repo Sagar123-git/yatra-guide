@@ -1,0 +1,10 @@
+<h2 class="text-2xl font-bold mb-4">Your Bookings</h2>
+<% bookings.forEach(b => { %>
+  <div class="bg-white p-4 rounded shadow mb-4">
+    <h3 class="text-xl font-bold"><%= b.hotelId.name %></h3>
+    <p>Check-in: <%= b.checkIn.toDateString() %></p>
+    <p>Check-out: <%= b.checkOut.toDateString() %></p>
+    <p>Adults: <%= b.adults %></p>
+    <p>Status: <%= b.status %></p>
+  </div>
+<% }) %>

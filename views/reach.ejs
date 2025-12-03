@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>How to Reach Mathura</title>
+      <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-gray-100 p-6">
+  <h1 class="text-3xl font-bold mb-6 text-center">How to Reach Mathura</h1>
+
+  <div class="mb-6 text-center">
+    <p class="text-lg">Nearest Airport: Agra Airport (50 km)</p>
+    <p class="text-lg">Major Airport: Delhi Gandhinagar International (147 km)</p>
+    <p class="text-lg">Main Railway Station: Mathura Junction</p>
+  </div>
+
+  <table class="table-auto w-full bg-white rounded shadow">
+    <thead class="bg-blue-500 text-white">
+      <tr>
+        <th class="px-4 py-2">From</th>
+        <th class="px-4 py-2">To</th>
+        <th class="px-4 py-2">Distance</th>
+        <th class="px-4 py-2">Time</th>
+        <th class="px-4 py-2">Transport</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% routes.forEach(route => { %>
+        <tr class="text-center border-t">
+          <td class="px-4 py-2"><%= route.from %></td>
+          <td class="px-4 py-2"><%= route.to %></td>
+          <td class="px-4 py-2"><%= route.distance %></td>
+          <td class="px-4 py-2"><%= route.time %></td>
+          <td class="px-4 py-2"><%= route.transport %></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</body>
+</html>

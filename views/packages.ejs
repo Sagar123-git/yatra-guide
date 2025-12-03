@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Select Tour Packages</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-gray-100 p-6">
+
+  <h1 class="text-3xl font-bold text-purple-700 mb-6 text-center">🧳 Select Your Tour Packages</h1>
+
+  <!-- 🔍 Filters -->
+  <div class="mb-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+    <!-- 💰 Price Range -->
+    <div>
+      <p class="font-semibold text-purple-700 mb-2">💰 Price Range</p>
+      <% [10000, 12000, 14000, 16000, 18000].forEach(p => { %>
+        <label><input type="checkbox" class="priceCheck" value="<%= p %>" onchange="applyFilters()"> ₹<%= p %></label><br>
+      <% }) %>
+    </div>
+
+    <!-- 🕒 Duration -->
+    <div>
+      <p class="font-semibold text-purple-700 mb-2">⏳ Duration</p>
+      <% ['2', '3', '4', '5', '6'].forEach(d => { %>
+        <label><input type="checkbox" class="durationCheck" value="<%= d %>" onchange="applyFilters()"> <%= d %> Nights</label><br>
+      <% }) %>
+    </div>
+
+    <!-- 🏞️ Combined With -->
+    <div>
+      <p class="font-semibold text-purple-700 mb-2">🎯 Combined With</p>
+      <% ['Mathura', 'Vrindavan', 'Barsana', 'Govardhan', 'Gokul'].forEach(loc => { %>
+        <label><input type="checkbox" class="comboCheck" value="<%= loc %>" onchange="applyFilters()"> <%= loc %></label><br>
+      <% }) %>
+    </div>
+  </div>
+
+  <!-- ✅ Select All -->
+  <div class="mb-4">
+    <label class="font-semibold text-purple-600">
+      <input type="checkbox" id="selectAll" onchange="toggleAll()"> Select All Packages
+    </label>
+  </div>
+
+  <!-- 📦 Packages Grid -->
+  <form method="POST" action="/bookings/confirm">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="packageGrid">
+      <% packages.forEach(pkg => { %>
+        <div class="bg-white p-4 rounded shadow package-card"
+             data-duration="<%= pkg.duration %>"
+             data-price="<%= pkg.price %>"
+             data-tags="<%= pkg.destinations.join(',') %>">
+
+          <img src="<%= pkg.image %>" alt="Package Image" class="w-full h-40 object-cover rounded mb-2">
+
+          <label class="flex items-start space-x-3">
+            <input type="checkbox" name="selectedPackages" value="<%= pkg._id %>"
+                   data-price="<%= pkg.price %>" data-title="<%= pkg.title %>"
+                   onchange="updateTotal()" class="mt-1 package-checkbox" checked>
+            <div>
+              <h3 class="text-xl font-semibold"><%= pkg.title %></h3>
+              <p class="text-sm text-gray-600"><%= pkg.duration %></p>
+              <p class="text-sm text-gray-500">📍 <%= pkg.destinations.join(', ') %></p>
+              <p class="text-green-600 font-bold">₹ <%= pkg.price %></p>
+              <ul class="text-sm text-gray-600 list-disc ml-5">
+                <% pkg.highlights.forEach(h => { %><li><%= h %></li><% }) %>
+              </ul>
+              <a href="/quote/<%= pkg._id %>" class="mt-2 inline-block bg-blue-600 text-white px-3 py-1 rounded hover:bg-blue-700">Get Quote</a>
+            </div>
+          </label>
+        </div>
+      <% }) %>
+    </div>
+    <div class="mt-4 text-right">
+  <button onclick="compareSelected()" class="bg-yellow-500 text-white px-4 py-2 rounded hover:bg-yellow-600">
+    🔍 Compare Selected
+  </button>
+</div>
+
+
+    <!-- 🧮 Total + Itinerary -->
+    <div class="mt-6 bg-white p-4 rounded shadow">
+      <p class="text-xl font-semibold text-purple-700">🧮 Total Price: ₹ <span id="total">0</span></p>
+      <p class="text-md mt-2 text-gray-700">📌 Estimated Itinerary:</p>
+      <ul id="itinerary" class="list-disc ml-5 text-sm text-gray-600"></ul>
+      <p id="discountMsg" class="mt-2 text-green-600 font-semibold hidden">🎉 Combo Discount Applied!</p>
+    </div>
+
+    <button type="submit" class="mt-6 bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700">Confirm Booking</button>
+  </form>
+
+  <!-- 🧠 Scripts -->
+  <script>
+    function updateTotal() {
+      const checkboxes = document.querySelectorAll('.package-checkbox');
+      let total = 0;
+      let itinerary = [];
+
+      checkboxes.forEach(cb => {
+        const card = cb.closest('.package-card');
+        if (card.style.display !== 'none' && cb.checked) {
+          total += parseInt(cb.dataset.price);
+          itinerary.push(cb.dataset.title);
+        }
+      });
+
+      if (itinerary.length >= 2) {
+        total = Math.floor(total * 0.9);
+        document.getElementById('discountMsg').classList.remove('hidden');
+      } else {
+        document.getElementById('discountMsg').classList.add('hidden');
+      }
+
+      document.getElementById('total').textContent = total;
+      document.getElementById('itinerary').innerHTML = itinerary.length
+        ? itinerary.map(t => `<li>${t}</li>`).join('')
+        : '<li>No packages selected</li>';
+    }
+
+    function toggleAll() {
+      const all = document.getElementById('selectAll').checked;
+      document.querySelectorAll('.package-checkbox').forEach(cb => {
+        cb.checked = all;
+      });
+      updateTotal();
+    }
+
+    function applyFilters() {
+      const selectedPrices = Array.from(document.querySelectorAll('.priceCheck:checked')).map(cb => parseInt(cb.value));
+      const selectedDurations = Array.from(document.querySelectorAll('.durationCheck:checked')).map(cb => cb.value);
+      const selectedCombos = Array.from(document.querySelectorAll('.comboCheck:checked')).map(cb => cb.value);
+
+      document.querySelectorAll('.package-card').forEach(card => {
+        const cardDuration = card.dataset.duration;
+        const cardPrice = parseInt(card.dataset.price);
+        const cardTags = card.dataset.tags;
+
+        let show = true;
+
+        if (selectedPrices.length && !selectedPrices.includes(cardPrice)) show = false;
+        if (selectedDurations.length && !selectedDurations.some(d => cardDuration.includes(d))) show = false;
+        if (selectedCombos.length && !selectedCombos.some(tag => cardTags.includes(tag))) show = false;
+
+        card.style.display = show ? 'block' : 'none';
+      });
+
+      updateTotal();
+    }
+
+    window.onload = function () {
+      document.querySelectorAll('.package-checkbox').forEach(cb => cb.checked = true);
+      document.getElementById('selectAll').checked = true;
+      updateTotal();
+    };
+  </script>
+</body>
+</html>

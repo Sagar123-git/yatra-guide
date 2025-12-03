@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>YATRA GUIDE - MATHURA</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-yellow-100 to-pink-100 min-h-screen flex flex-col">
+
+  <!-- 🔮 Navbar -->
+  <nav class="bg-purple-700 text-white p-4 flex flex-col md:flex-row justify-between items-center">
+    <h1 class="text-2xl font-bold mb-2 md:mb-0">Saransam Spiritual Planner</h1>
+    <ul class="flex flex-wrap justify-center md:justify-end space-x-4 text-lg">
+      <li><a href="/packages" class="hover:underline">Packages</a></li>
+      <li><a href="/hotels" class="hover:underline">Hotels</a></li>
+      <li><a href="/places" class="hover:underline">Places</a></li>
+      <li><a href="/reach" class="hover:underline">Reach</a></li>
+      <li><a href="/besttime" class="hover:underline">Best Time</a></li>
+    </ul>
+  </nav>
+
+  <!-- 🌟 Hero Section -->
+  <section class="bg-gradient-to-r from-purple-600 to-pink-500 text-white p-6 rounded-lg shadow-md mb-6 text-center">
+    <h1 class="text-4xl font-bold mb-2">Explore Mathura with Trust & Delight</h1>
+    <p class="text-lg">Verified guides, sacred places, and combo rewards — all in one planner.</p>
+  </section>
+
+  <!-- 🛕 Why Mathura -->
+  <section class="bg-white p-6 rounded shadow max-w-4xl mx-auto mb-10">
+    <h2 class="text-2xl font-bold text-purple-700 mb-4">🛕 Why Mathura?</h2>
+    <ul class="list-disc pl-5 text-gray-700 space-y-2">
+      <li>Birthplace of Lord Krishna — spiritual energy in every ghat and gali</li>
+      <li>Home to Janmashtami, Holi, and Kartik celebrations</li>
+      <li>Blend of devotion, culture, and local hospitality</li>
+      <li>Verified guides ensure authentic, safe, and joyful experiences</li>
+    </ul>
+  </section>
+
+  <!-- 📦 Navigation Grid -->
+  <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto mb-10">
+    <a href="/packages" class="bg-yellow-100 p-4 rounded shadow hover:bg-yellow-200 transition">
+      <h3 class="font-bold text-lg">📦 Tour Packages</h3>
+      <p>Curated journeys with verified guides and local experiences.</p>
+    </a>
+    <a href="/hotels" class="bg-yellow-100 p-4 rounded shadow hover:bg-yellow-200 transition">
+      <h3 class="font-bold text-lg">🏨 Hotels</h3>
+      <p>Stay near ghats and temples — budget to premium options.</p>
+    </a>
+    <a href="/places" class="bg-yellow-100 p-4 rounded shadow hover:bg-yellow-200 transition">
+      <h3 class="font-bold text-lg">🛕 Places to Visit</h3>
+      <p>Explore Krishna Janmabhoomi, Barsana, Govardhan, and more.</p>
+    </a>
+    <a href="/reach" class="bg-yellow-100 p-4 rounded shadow hover:bg-yellow-200 transition">
+      <h3 class="font-bold text-lg">🚆 How to Reach</h3>
+      <p>Get routes, distance, and transport options from Delhi, Agra, Lucknow.</p>
+    </a>
+    <a href="/besttime" class="bg-yellow-100 p-4 rounded shadow hover:bg-yellow-200 transition">
+      <h3 class="font-bold text-lg">🌤️ Best Time to Visit</h3>
+      <p>Plan your trip around festivals and pleasant weather.</p>
+    </a>
+    <div class="bg-green-100 p-4 rounded shadow border border-green-400">
+      <h3 class="font-bold text-lg text-green-700">🎁 Combo Booking Reward</h3>
+      <p>If you book <strong>Package + Hotel + Guide</strong>, you get <span class="font-bold text-green-800">10% OFF</span>!</p>
+      <p class="mt-2 text-sm text-green-600">*Valid for verified Aadhaar guides only.</p>
+    </div>
+  </section>
+
+  <!-- ✅ Guide Verification -->
+  <section class="bg-white p-6 rounded shadow max-w-4xl mx-auto mb-10">
+    <h3 class="text-2xl font-bold text-purple-700 mb-4">🔍 Guide Verification</h3>
+    <ul class="list-disc ml-6 text-gray-700">
+      <li>Aadhaar verified</li>
+      <li>Clear photo uploaded</li>
+      <li>Unique guide ID assigned</li>
+    </ul>
+    <p class="mt-4 text-sm text-green-600">✅ Verified guides increase trust and booking success.</p>
+  </section>
+
+  <!-- 📞 Contact Form -->
+  <section class="bg-white p-6 rounded shadow max-w-4xl mx-auto mb-10">
+    <h3 class="text-2xl font-bold text-purple-700 mb-4">📞 Contact Us</h3>
+    <form action="/contact" method="POST" class="space-y-4">
+      <input type="text" name="name" placeholder="Your Name" required class="w-full p-2 border rounded">
+      <input type="email" name="email" placeholder="Your Email" required class="w-full p-2 border rounded">
+      <textarea name="message" rows="4" placeholder="Your Message" required class="w-full p-2 border rounded"></textarea>
+      <button type="submit" class="bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700">Send Message</button>
+    </form>
+  </section>
+
+  <!-- 💬 Floating Chatbot Button -->
+  <button onclick="toggleChatbot(true)" class="fixed bottom-4 right-4 bg-purple-600 text-white px-4 py-2 rounded-full shadow-lg z-50 hover:bg-purple-700">
+    💬 Chat with Saransam Bot
+  </button>
+
+  <!-- 📺 Fullscreen Chatbot Modal -->
+  <div id="chatbot-modal" class="fixed inset-0 bg-white z-50 hidden flex flex-col">
+    <div class="flex justify-between items-center p-4 bg-purple-700 text-white">
+      <h2 class="text-xl font-bold">Saransam Guide Bot</h2>
+      <button onclick="toggleChatbot(false)" class="text-white text-2xl font-bold">&times;</button>
+    </div>
+    <div class="flex-grow p-4 overflow-y-auto">
+      <div id="chat-box-modal" class="h-full border p-3 bg-gray-50 rounded text-sm text-gray-800"></div>
+    </div>
+    <div class="p-4 flex gap-2 border-t">
+      <input type="text" id="user-input-modal" placeholder="Ask about guides, places, or packages..." class="flex-1 border rounded px-3 py-2" />
+      <button onclick="sendQuery()" class="bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700">Send</button>
+    </div>
+  </div>
+
+  <!-- 📜 Footer -->
+  <footer class="bg-purple-700 text-white text-center p-4 mt-8">
+    <p>&copy; 2025 Saransam Spiritual Planner | Made with ❤️ in Mathura</p>
+    <p class="text-sm mt-1">Spiritual travel meets modern trust.</p>
+  </footer>
+
+  <!-- 🤖 Chatbot Script -->
+  <script>
+    function toggleChatbot(show) {
+      const modal = document.getElementById('chatbot-modal');
+      modal.classList.toggle('hidden', !show);
+    }
+
+    async function sendQuery() {
+      const input = document.getElementById('user-input-modal').value;
+      if (!input.trim()) return;
+
+      const res = await fetch('/chatbot/ask', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ query: input })
+      });
+
+      const data = await res.json();
+      const chatBox = document.getElementById('chat-box-modal');
+      chatBox.innerHTML += `<p><strong>You:</strong> ${input}</p>`;
+    chatBox.innerHTML += `<p><strong>Bot:</strong> ${data.reply}</p>`;
+    chatBox.scrollTop = chatBox.scrollHeight;
+    document.getElementById('user-input-modal').value = '';
+  }
+</script>
